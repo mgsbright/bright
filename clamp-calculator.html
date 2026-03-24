@@ -1,0 +1,472 @@
+<!--
+  CSS Clamp() Calculator voor Divi 5
+  ====================================
+
+  AANPASSEN ZONDER CODE IN DIVI 5:
+  ---------------------------------
+  Ga in Divi naar: Divi > Theme Options > Custom CSS (of pagina > Advanced > Custom CSS)
+  en plak het volgende blok met jouw eigen kleuren:
+
+  .clamp-calc {
+    --clamp-primary:        #7c3aed;   ← Hoofdkleur (knop, accenten)
+    --clamp-primary-hover:  #6d28d9;   ← Hover van hoofdkleur
+    --clamp-primary-light:  #f8f5ff;   ← Lichte achtergrond resultaat
+    --clamp-primary-border: #e4d9f7;   ← Rand kleur resultaat
+    --clamp-text:           #333333;   ← Hoofdtekstkleur
+    --clamp-text-muted:     #666666;   ← Secundaire tekst
+    --clamp-bg:             #ffffff;   ← Achtergrond calculator
+    --clamp-input-bg:       #fafafa;   ← Achtergrond invoervelden
+    --clamp-border:         #d4d4d4;   ← Rand invoervelden
+    --clamp-radius:         6px;       ← Afronding hoeken
+  }
+
+  Lettertype wordt automatisch overgenomen van Divi's globale lettertype-instellingen.
+-->
+
+<style>
+/* ── CSS-variabelen (overschrijf deze in Divi's Custom CSS) ── */
+.clamp-calc {
+  --clamp-primary:        #7c3aed;
+  --clamp-primary-hover:  #6d28d9;
+  --clamp-primary-light:  #f8f5ff;
+  --clamp-primary-border: #e4d9f7;
+  --clamp-primary-glow:   rgba(124, 58, 237, 0.12);
+  --clamp-text:           #333333;
+  --clamp-text-muted:     #666666;
+  --clamp-text-subtle:    #999999;
+  --clamp-bg:             #ffffff;
+  --clamp-input-bg:       #fafafa;
+  --clamp-border:         #d4d4d4;
+  --clamp-btn-sec-bg:     #f0f0f0;
+  --clamp-btn-sec-hover:  #e5e5e5;
+  --clamp-error:          #dc2626;
+  --clamp-radius:         6px;
+  --clamp-radius-lg:      8px;
+}
+
+/* ── Layout ── */
+.clamp-calc {
+  font-family: inherit; /* erft Divi's globale lettertype */
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background: var(--clamp-bg);
+  border-radius: var(--clamp-radius-lg);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  color: var(--clamp-text);
+  box-sizing: border-box;
+}
+
+.clamp-calc h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--clamp-text);
+}
+
+.clamp-calc .clamp-subtitle {
+  font-size: 14px;
+  color: var(--clamp-text-subtle);
+  margin: 0 0 24px 0;
+}
+
+/* ── Grid invoervelden ── */
+.clamp-calc .clamp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.clamp-calc .clamp-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.clamp-calc .clamp-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.clamp-calc label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clamp-text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.clamp-calc label span {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--clamp-text-subtle);
+}
+
+/* ── Invoervelden ── */
+.clamp-calc input[type="number"] {
+  padding: 10px 14px;
+  border: 1px solid var(--clamp-border);
+  border-radius: var(--clamp-radius);
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--clamp-text);
+  background: var(--clamp-input-bg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -moz-appearance: textfield;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.clamp-calc input[type="number"]::-webkit-inner-spin-button,
+.clamp-calc input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.clamp-calc input[type="number"]:focus {
+  outline: none;
+  border-color: var(--clamp-primary);
+  box-shadow: 0 0 0 3px var(--clamp-primary-glow);
+  background: var(--clamp-bg);
+}
+
+/* ── Knoppen ── */
+.clamp-calc .clamp-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.clamp-calc .clamp-btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--clamp-radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  font-family: inherit;
+}
+
+.clamp-calc .clamp-btn:active {
+  transform: scale(0.97);
+}
+
+.clamp-calc .clamp-btn-primary {
+  background: var(--clamp-primary);
+  color: #fff;
+}
+
+.clamp-calc .clamp-btn-primary:hover {
+  background: var(--clamp-primary-hover);
+}
+
+.clamp-calc .clamp-btn-secondary {
+  background: var(--clamp-btn-sec-bg);
+  color: var(--clamp-text-muted);
+}
+
+.clamp-calc .clamp-btn-secondary:hover {
+  background: var(--clamp-btn-sec-hover);
+}
+
+/* ── Foutmelding ── */
+.clamp-calc .clamp-error {
+  color: var(--clamp-error);
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: none;
+}
+
+/* ── Resultaatgebied ── */
+.clamp-calc .clamp-result-area {
+  background: var(--clamp-primary-light);
+  border: 1px solid var(--clamp-primary-border);
+  border-radius: var(--clamp-radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clamp-calc .clamp-result-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--clamp-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Resultaatrijen ── */
+.clamp-calc .clamp-result-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clamp-calc .clamp-result-row-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--clamp-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.clamp-calc .clamp-result-with-btn {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.clamp-calc .clamp-result-value {
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 15px;
+  color: var(--clamp-text);
+  word-break: break-all;
+  background: var(--clamp-bg);
+  padding: 10px 14px;
+  border-radius: var(--clamp-radius);
+  border: 1px solid var(--clamp-primary-border);
+  flex: 1;
+  min-height: 20px;
+  line-height: 1.4;
+}
+
+/* ── Copy-knop per rij ── */
+.clamp-calc .clamp-copy-btn {
+  flex-shrink: 0;
+  padding: 0 14px;
+  border: 1px solid var(--clamp-primary-border);
+  border-radius: var(--clamp-radius);
+  background: var(--clamp-bg);
+  color: var(--clamp-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.clamp-calc .clamp-copy-btn:hover {
+  background: var(--clamp-primary);
+  color: #fff;
+}
+
+.clamp-calc .clamp-copy-btn:active {
+  transform: scale(0.97);
+}
+
+.clamp-calc .clamp-copy-btn.copied {
+  background: var(--clamp-primary);
+  color: #fff;
+}
+
+/* ── Hint tekst ── */
+.clamp-calc .clamp-hint {
+  font-size: 12px;
+  color: var(--clamp-text-subtle);
+  margin-top: 2px;
+}
+
+/* ── Divider ── */
+.clamp-calc .clamp-result-divider {
+  border: none;
+  border-top: 1px solid var(--clamp-primary-border);
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .clamp-calc .clamp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clamp-calc {
+    padding: 20px;
+  }
+
+  .clamp-calc .clamp-result-with-btn {
+    flex-direction: column;
+  }
+
+  .clamp-calc .clamp-copy-btn {
+    justify-content: center;
+    padding: 10px;
+  }
+}
+</style>
+
+<div class="clamp-calc">
+  <h2>CSS clamp() Calculator</h2>
+  <p class="clamp-subtitle">Bereken responsive clamp()-waarden voor typography en spacing</p>
+
+  <div class="clamp-grid">
+    <div class="clamp-field">
+      <label>Min. grootte <span>(px)</span></label>
+      <input type="number" id="clampSizeMin" value="16" min="0" step="1">
+    </div>
+    <div class="clamp-field">
+      <label>Max. grootte <span>(px)</span></label>
+      <input type="number" id="clampSizeMax" value="24" min="0" step="1">
+    </div>
+    <div class="clamp-field">
+      <label>Min. viewport <span>(px)</span></label>
+      <input type="number" id="clampViewMin" value="375" min="0" step="1">
+    </div>
+    <div class="clamp-field">
+      <label>Max. viewport <span>(px)</span></label>
+      <input type="number" id="clampViewMax" value="1440" min="0" step="1">
+    </div>
+    <div class="clamp-field full-width">
+      <label>Root font size <span>(px)</span></label>
+      <input type="number" id="clampRootSize" value="16" min="1" step="1">
+    </div>
+  </div>
+
+  <div class="clamp-error" id="clampError"></div>
+
+  <div class="clamp-buttons">
+    <button class="clamp-btn clamp-btn-primary" id="clampCalculate">Bereken</button>
+    <button class="clamp-btn clamp-btn-secondary" id="clampReset">Reset</button>
+  </div>
+
+  <div class="clamp-result-area">
+    <div class="clamp-result-label">Resultaat</div>
+
+    <!-- Volledige clamp() waarde -->
+    <div class="clamp-result-row">
+      <div class="clamp-result-row-label">Volledige CSS waarde</div>
+      <div class="clamp-result-with-btn">
+        <div class="clamp-result-value" id="clampResultFull">Vul de waarden in en klik op Bereken</div>
+        <button class="clamp-copy-btn" id="clampCopyFull" title="Kopieer volledige clamp() waarde">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Kopieer
+        </button>
+      </div>
+    </div>
+
+    <hr class="clamp-result-divider">
+
+    <!-- Alleen de binnenwaarden voor Divi 5 -->
+    <div class="clamp-result-row">
+      <div class="clamp-result-row-label">Alleen waarden — voor Divi 5 (tussen de haakjes)</div>
+      <div class="clamp-result-with-btn">
+        <div class="clamp-result-value" id="clampResultInner">—</div>
+        <button class="clamp-copy-btn" id="clampCopyInner" title="Kopieer waarden voor Divi 5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Kopieer
+        </button>
+      </div>
+      <div class="clamp-hint">Plak deze waarde direct in het Divi 5 clamp()-veld</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var defaults = { sizeMin: 16, sizeMax: 24, viewMin: 375, viewMax: 1440, rootSize: 16 };
+
+  function round3(val) {
+    return Math.round(val * 1000) / 1000;
+  }
+
+  function calculate() {
+    var sizeMin  = parseFloat(document.getElementById('clampSizeMin').value);
+    var sizeMax  = parseFloat(document.getElementById('clampSizeMax').value);
+    var viewMin  = parseFloat(document.getElementById('clampViewMin').value);
+    var viewMax  = parseFloat(document.getElementById('clampViewMax').value);
+    var rootSize = parseFloat(document.getElementById('clampRootSize').value);
+    var errorEl  = document.getElementById('clampError');
+
+    if ([sizeMin, sizeMax, viewMin, viewMax, rootSize].some(isNaN)) {
+      errorEl.textContent = 'Vul alle velden in met geldige getallen.';
+      errorEl.style.display = 'block';
+      return;
+    }
+    if (rootSize <= 0) {
+      errorEl.textContent = 'Root font size moet groter zijn dan 0.';
+      errorEl.style.display = 'block';
+      return;
+    }
+    if (viewMin >= viewMax) {
+      errorEl.textContent = 'Min. viewport moet kleiner zijn dan max. viewport.';
+      errorEl.style.display = 'block';
+      return;
+    }
+    if (sizeMin > sizeMax) {
+      errorEl.textContent = 'Min. grootte mag niet groter zijn dan max. grootte.';
+      errorEl.style.display = 'block';
+      return;
+    }
+    errorEl.style.display = 'none';
+
+    var change  = (sizeMax - sizeMin) / (viewMax - viewMin);
+    var a       = sizeMax - viewMax * change;
+    var aRem    = round3(a / rootSize);
+    var b       = round3(100 * change);
+    var minRem  = round3(sizeMin / rootSize);
+    var maxRem  = round3(sizeMax / rootSize);
+
+    var innerValues = minRem + 'rem, ' + aRem + 'rem + ' + b + 'vw, ' + maxRem + 'rem';
+    var fullResult  = 'clamp(' + innerValues + ')';
+
+    document.getElementById('clampResultFull').textContent  = fullResult;
+    document.getElementById('clampResultInner').textContent = innerValues;
+  }
+
+  function resetForm() {
+    document.getElementById('clampSizeMin').value  = defaults.sizeMin;
+    document.getElementById('clampSizeMax').value  = defaults.sizeMax;
+    document.getElementById('clampViewMin').value  = defaults.viewMin;
+    document.getElementById('clampViewMax').value  = defaults.viewMax;
+    document.getElementById('clampRootSize').value = defaults.rootSize;
+    document.getElementById('clampError').style.display = 'none';
+    document.getElementById('clampResultFull').textContent  = 'Vul de waarden in en klik op Bereken';
+    document.getElementById('clampResultInner').textContent = '—';
+  }
+
+  function copyText(text, btnEl) {
+    if (!text || text === '—' || text.indexOf('Vul') === 0) return;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    var originalHTML = btnEl.innerHTML;
+    btnEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Gekopieerd!';
+    btnEl.classList.add('copied');
+    setTimeout(function () {
+      btnEl.innerHTML = originalHTML;
+      btnEl.classList.remove('copied');
+    }, 1600);
+  }
+
+  document.getElementById('clampCalculate').addEventListener('click', calculate);
+  document.getElementById('clampReset').addEventListener('click', resetForm);
+
+  document.getElementById('clampCopyFull').addEventListener('click', function () {
+    copyText(document.getElementById('clampResultFull').textContent, this);
+  });
+
+  document.getElementById('clampCopyInner').addEventListener('click', function () {
+    copyText(document.getElementById('clampResultInner').textContent, this);
+  });
+
+  // Bereken bij Enter
+  document.querySelectorAll('.clamp-calc input[type="number"]').forEach(function (input) {
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') calculate();
+    });
+  });
+})();
+</script>
