@@ -8,10 +8,13 @@
   en plak het volgende blok met jouw eigen kleuren:
 
   .clamp-calc {
-    --clamp-primary:        #7c3aed;   ← Hoofdkleur (knop, accenten)
-    --clamp-primary-hover:  #6d28d9;   ← Hover van hoofdkleur
-    --clamp-primary-light:  #f8f5ff;   ← Lichte achtergrond resultaat
-    --clamp-primary-border: #e4d9f7;   ← Rand kleur resultaat
+    --clamp-primary:        #285DAB;   ← Hoofdkleur (accenten, labels, focus, copy-knoppen)
+    --clamp-primary-hover:  #1e4a8a;   ← Hover van hoofdkleur
+    --clamp-primary-light:  #eef4fb;   ← Lichte achtergrond resultaat
+    --clamp-primary-border: #b8d0ea;   ← Rand kleur resultaat
+    --clamp-secondary:      #FF6600;   ← Secundaire kleur (Divi 5 label accent)
+    --clamp-btn-bg:         #00B900;   ← Bereken-knop achtergrond
+    --clamp-btn-hover:      #009900;   ← Bereken-knop hover
     --clamp-text:           #333333;   ← Hoofdtekstkleur
     --clamp-text-muted:     #666666;   ← Secundaire tekst
     --clamp-bg:             #ffffff;   ← Achtergrond calculator
@@ -26,11 +29,15 @@
 <style>
 /* ── CSS-variabelen (overschrijf deze in Divi's Custom CSS) ── */
 .clamp-calc {
-  --clamp-primary:        #7c3aed;
-  --clamp-primary-hover:  #6d28d9;
-  --clamp-primary-light:  #f8f5ff;
-  --clamp-primary-border: #e4d9f7;
-  --clamp-primary-glow:   rgba(124, 58, 237, 0.12);
+  /* Merkkleuren brightonlinecompany.com */
+  --clamp-primary:        #285DAB;                   /* blauw – accenten, labels, focus, copy-knoppen */
+  --clamp-primary-hover:  #1e4a8a;                   /* donkerder blauw – hover */
+  --clamp-primary-light:  #eef4fb;                   /* lichtblauw – resultaat achtergrond */
+  --clamp-primary-border: #b8d0ea;                   /* blauw – randen resultaat */
+  --clamp-primary-glow:   rgba(40, 93, 171, 0.12);   /* focus-ring gloed */
+  --clamp-secondary:      #FF6600;                   /* oranje – Divi 5 label accent */
+  --clamp-btn-bg:         #00B900;                   /* groen – Bereken-knop */
+  --clamp-btn-hover:      #009900;                   /* donkergroen – hover Bereken */
   --clamp-text:           #333333;
   --clamp-text-muted:     #666666;
   --clamp-text-subtle:    #999999;
@@ -152,12 +159,12 @@
 }
 
 .clamp-calc .clamp-btn-primary {
-  background: var(--clamp-primary);
+  background: var(--clamp-btn-bg);
   color: #fff;
 }
 
 .clamp-calc .clamp-btn-primary:hover {
-  background: var(--clamp-primary-hover);
+  background: var(--clamp-btn-hover);
 }
 
 .clamp-calc .clamp-btn-secondary {
@@ -264,6 +271,22 @@
   color: #fff;
 }
 
+/* ── Divi 5-rij: oranje accent ── */
+.clamp-calc .clamp-result-row.divi-row .clamp-result-row-label {
+  color: var(--clamp-secondary);
+}
+
+.clamp-calc .clamp-result-row.divi-row .clamp-copy-btn {
+  color: var(--clamp-secondary);
+  border-color: var(--clamp-secondary);
+}
+
+.clamp-calc .clamp-result-row.divi-row .clamp-copy-btn:hover,
+.clamp-calc .clamp-result-row.divi-row .clamp-copy-btn.copied {
+  background: var(--clamp-secondary);
+  color: #fff;
+}
+
 /* ── Hint tekst ── */
 .clamp-calc .clamp-hint {
   font-size: 12px;
@@ -351,7 +374,7 @@
     <hr class="clamp-result-divider">
 
     <!-- Alleen de binnenwaarden voor Divi 5 -->
-    <div class="clamp-result-row">
+    <div class="clamp-result-row divi-row">
       <div class="clamp-result-row-label">Alleen waarden — voor Divi 5 (tussen de haakjes)</div>
       <div class="clamp-result-with-btn">
         <div class="clamp-result-value" id="clampResultInner">—</div>
